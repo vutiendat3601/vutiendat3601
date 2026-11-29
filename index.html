@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vutiendat3601 - Résumé</title>
 
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="./asset/favicon/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="./asset/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="./asset/favicon/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./asset/favicon/apple-touch-icon.png"
+    />
+    <meta name="apple-mobile-web-app-title" content="vutiendat3601" />
+    <link rel="manifest" href="./asset/favicon/site.webmanifest" />
+
     <!-- Styles -->
     <link rel="stylesheet" href="./asset/css/font.css" />
     <link rel="stylesheet" href="./asset/css/reset.css" />
@@ -15,490 +32,744 @@
   </head>
 
   <body>
-    <main class="app">
-      <div class="container-fluid">
-        <div class="row wrapper">
-          <!-- Aside -->
-          <aside class="col-12 col-md-5 col-lg-4 aside">
-            <section class="profile">
-              <!-- Basic information -->
-              <div class="picture-wrapper">
-                <img class="picture" src="./asset/img/avatar.jpg" alt="" />
+    <main class="page">
+      <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Profile and contact information">
+          <div class="profile-header">
+            <div class="profile-media">
+              <div class="avatar-frame">
+                <img src="./asset/img/avatar.jpg" alt="Dat Vu's portrait" />
+              </div>
+              <button
+                type="button"
+                class="qr-trigger"
+                id="qr-open-btn"
+                aria-label="Enlarge Zalo QR code"
+              >
                 <img
-                  class="d-none d-sm-block qrcode"
+                  class="qr-thumb"
                   src="./asset/img/zalo-qrcode.jpg"
-                  alt=""
+                  alt="Zalo QR Code for Dat Vu"
                 />
-                <a class="d-sm-none sms-link" href="#!">
-                  <div class="btn sms-cta">
-                    <img
-                      class="cta-icon"
-                      src="./asset/img/icon/zalo-icon.svg"
-                      alt=""
-                    />
-                    <span>SMS</span>
+                <span class="qr-caption">Zalo QR</span>
+              </button>
+            </div>
+
+            <div class="identity">
+              <h1 class="name">Dat Vu</h1>
+              <div class="role-row">
+                <span class="role-badge">Software Engineer</span>
+                <span class="handle-tag">@vutiendat3601</span>
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="quote-box">
+            <p class="quote-text">“You are the master of your destiny.”</p>
+            <footer class="quote-author">
+              Napoleon Hill, Think and Grow Rich
+            </footer>
+          </blockquote>
+
+          <div class="divider"></div>
+
+          <!-- Contact Details -->
+          <section class="sidebar-section" aria-label="Contact details">
+            <h2 class="sidebar-label">Contact &amp; Profiles</h2>
+            <div class="contact-list">
+              <!-- Email -->
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <a class="contact-body" href="mailto:vutien.dat.3601@gmail.com">
+                  <span class="contact-type">Email</span>
+                  <span class="contact-value">vutien.dat.3601@gmail.com</span>
+                </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  title="Copy email address"
+                  aria-label="Copy email address"
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      width="14"
+                      height="14"
+                      x="8"
+                      y="8"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <path
+                      d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- GitHub -->
+              <a
+                class="contact-item"
+                href="https://github.com/vutiendat3601"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-icon" aria-hidden="true">
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="contact-body">
+                  <span class="contact-type">GitHub</span>
+                  <span class="contact-value">github.com/vutiendat3601</span>
+                </div>
+              </a>
+
+              <!-- LeetCode -->
+              <a
+                class="contact-item"
+                href="https://leetcode.com/u/vutiendat3601"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="16" height="18" viewBox="0 0 95 111" fill="none">
+                    <path
+                      d="M68.0063 83.0664C70.5 80.5764 74.5366 80.5829 77.0223 83.0809C79.508 85.579 79.5015 89.6226 77.0078 92.1127L65.9346 103.17C55.7187 113.371 39.06 113.519 28.6718 103.513C28.6117 103.456 23.9861 98.9201 8.72653 83.957C-1.42528 74.0029 -2.43665 58.0749 7.11648 47.8464L24.9282 28.7745C34.4095 18.6219 51.887 17.5122 62.7275 26.2789L78.9048 39.362C81.6444 41.5776 82.0723 45.5985 79.8606 48.3429C77.6488 51.0873 73.635 51.5159 70.8954 49.3003L54.7182 36.2173C49.0488 31.6325 39.1314 32.2622 34.2394 37.5006L16.4274 56.5727C11.7767 61.5522 12.2861 69.574 17.6456 74.8292C28.851 85.8169 37.4869 94.2846 37.4969 94.2942C42.8977 99.496 51.6304 99.4184 56.9331 94.1234L68.0063 83.0664Z"
+                      fill="#FFA116"
+                    ></path>
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M41.1067 72.0014C37.5858 72.0014 34.7314 69.1421 34.7314 65.615C34.7314 62.0879 37.5858 59.2286 41.1067 59.2286H88.1245C91.6454 59.2286 94.4997 62.0879 94.4997 65.615C94.4997 69.1421 91.6454 72.0014 88.1245 72.0014H41.1067Z"
+                      fill="#B3B3B3"
+                    ></path>
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M49.9118 2.02335C52.3173 -0.55232 56.3517 -0.686894 58.9228 1.72277C61.494 4.13244 61.6284 8.17385 59.2229 10.7495L16.4276 56.5729C11.7768 61.552 12.2861 69.5738 17.6453 74.8292L37.4088 94.2091C39.9249 96.6764 39.968 100.72 37.505 103.24C35.042 105.761 31.0056 105.804 28.4895 103.337L8.72593 83.9567C-1.42529 74.0021 -2.43665 58.0741 7.1169 47.8463L49.9118 2.02335Z"
+                      fill="#0F172A"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="contact-body">
+                  <span class="contact-type">LeetCode</span>
+                  <span class="contact-value"
+                    >leetcode.com/u/vutiendat3601</span
+                  >
+                </div>
+              </a>
+
+              <!-- Address -->
+              <a
+                class="contact-item"
+                href="https://maps.app.goo.gl/UiMejzTqLkEi2df76"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-icon" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+                    ></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="contact-body">
+                  <span class="contact-type">Location</span>
+                  <span class="contact-value"
+                    >Hiep Phuoc Commune, Ho Chi Minh City</span
+                  >
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <div class="divider"></div>
+
+          <!-- Socials -->
+          <section class="sidebar-section" aria-label="Social profiles">
+            <h2 class="sidebar-label">Socials</h2>
+            <div class="socials-grid">
+              <a
+                class="social-pill"
+                href="https://www.linkedin.com/in/vutiendat3601"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="#0077b5" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  ></path>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                class="social-pill"
+                href="https://www.instagram.com/vutiendat3601"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect
+                    x="2"
+                    y="2"
+                    width="20"
+                    height="20"
+                    rx="6"
+                    fill="url(#ig-grad)"
+                  ></rect>
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    stroke="#fff"
+                    stroke-width="1.8"
+                  ></circle>
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="#fff"></circle>
+                  <defs>
+                    <linearGradient
+                      id="ig-grad"
+                      x1="2"
+                      y1="22"
+                      x2="22"
+                      y2="2"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#FA8F21"></stop>
+                      <stop offset="0.5" stop-color="#D82D7E"></stop>
+                      <stop offset="1" stop-color="#8C3AAA"></stop>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </section>
+
+          <div class="signature-block">
+            <span class="signature-label">Vũ Tiến Đạt</span>
+            <img
+              class="signature-img"
+              src="./asset/img/signature.png"
+              alt="Dat Vu's signature"
+            />
+          </div>
+        </aside>
+
+        <!-- Main Résumé Content -->
+        <div class="main-content">
+          <!-- Experience -->
+          <section class="section-card" aria-labelledby="heading-experience">
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      width="20"
+                      height="14"
+                      x="2"
+                      y="7"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </div>
+                <h2 class="section-title" id="heading-experience">
+                  Experience
+                </h2>
+              </div>
+              <span class="section-count">4 roles</span>
+            </div>
+
+            <div class="timeline">
+              <!-- NAB Vietnam -->
+              <article class="timeline-item">
+                <div class="org-logo dark-logo">
+                  <img
+                    src="./asset/img/nab-vietnam-logo.jpeg"
+                    alt="NAB Innovation Centre Vietnam"
+                  />
+                </div>
+                <div class="item-content">
+                  <div class="item-top">
+                    <div class="item-title-block">
+                      <a
+                        class="org-link"
+                        href="https://www.linkedin.com/company/nabvietnam"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>NAB Innovation Centre Vietnam</span>
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                        >
+                          <path d="M7 17 17 7M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                      <p class="role-title">Software Engineer</p>
+                    </div>
+                    <span class="date-pill current">Jun 2026 – Present</span>
                   </div>
+                  <a
+                    class="location-link"
+                    href="https://maps.app.goo.gl/qQ8sDznK7Wz8R68A8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+                      ></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>An Khanh Ward, Ho Chi Minh City, Vietnam</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- CMC Global -->
+              <article class="timeline-item">
+                <div class="org-logo blue-logo">
+                  <img src="./asset/img/cmc-global-logo.png" alt="CMC Global" />
+                </div>
+                <div class="item-content">
+                  <div class="item-top">
+                    <div class="item-title-block">
+                      <a
+                        class="org-link"
+                        href="https://cmcglobal.com.vn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>CMC GLOBAL COMPANY LIMITED</span>
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                        >
+                          <path d="M7 17 17 7M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                      <p class="role-title">Software Engineer</p>
+                    </div>
+                    <span class="date-pill">Sep 2025 – Jun 2026</span>
+                  </div>
+                  <a
+                    class="location-link"
+                    href="https://maps.app.goo.gl/6Z35kvsSCkKxbqJCA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+                      ></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Tan Thuan Ward, Ho Chi Minh City, Vietnam</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- HAnext Technology -->
+              <article class="timeline-item">
+                <div class="org-logo">
+                  <img
+                    src="./asset/img/company-default-logo.png"
+                    alt="HAnext Technology"
+                  />
+                </div>
+                <div class="item-content">
+                  <div class="item-top">
+                    <div class="item-title-block">
+                      <a
+                        class="org-link"
+                        href="https://masothue.com/0318435637-cong-ty-tnhh-hanext-technology"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>HANEXT TECHNOLOGY COMPANY LIMITED</span>
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                        >
+                          <path d="M7 17 17 7M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                      <p class="role-title">Software Engineer</p>
+                    </div>
+                    <span class="date-pill">Aug 2024 – Sep 2025</span>
+                  </div>
+                  <a
+                    class="location-link"
+                    href="https://maps.app.goo.gl/UpQfmK1WtUDJ1mBu5"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+                      ></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Xom Chieu Ward, Ho Chi Minh City, Vietnam</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Pivot Vietnam -->
+              <article class="timeline-item">
+                <div class="org-logo">
+                  <svg
+                    viewBox="0 0 220.304 79.056"
+                    aria-label="Pivot Vietnam Corporation"
+                  >
+                    <path
+                      fill="red"
+                      d="M214.651,35.216l-1.245,6.653c-0.174,0.93-0.985,1.605-1.931,1.606h-4.449c-0.198-0.003-0.368,0.138-0.402,0.333l-2.935,16.273c-0.209,1.253-0.072,2.116,0.402,2.598c0.803,0.827,2.566,0.518,3.754,0.514c1.899,0,2.321,1.044,2.084,2.317l-1.108,5.553c-0.331,1.211-1.27,2.161-2.477,2.505c-4.308,1-12.535,0.727-15.001-0.948c-2.192-1.486-3.646-3.718-2.212-11.644l2.995-17.181c0.024-0.156-0.082-0.301-0.237-0.326c-0.013-0.002-0.026-0.003-0.04-0.003h-1.895c-1.084,0.005-1.967-0.87-1.972-1.955c-0.001-0.123,0.01-0.245,0.033-0.366l1.249-6.653c0.171-0.932,0.984-1.608,1.931-1.606h2.783c0.193,0.004,0.361-0.129,0.402-0.317l1.63-7.516c0.197-0.903,1.1-1.429,1.919-1.55c3.331-0.336,6.687-0.336,10.018,0c1.309,0.185,2.148,1.108,1.931,2.309l-1.205,6.762c-0.027,0.155,0.078,0.303,0.233,0.329c0.015,0.003,0.029,0.004,0.044,0.004h3.786c1.084,0.01,1.955,0.897,1.946,1.981C214.68,34.998,214.67,35.108,214.651,35.216z M158.631,74.392c6.637,0,12.479-1.755,16.711-5.268s6.958-8.761,8.175-15.735c0.289-1.641,0.441-3.304,0.454-4.971c0-5.319-1.692-9.397-5.075-12.234c-3.377-2.835-7.705-4.252-13.527-4.252c-6.641,0-11.809,1.755-16.061,5.268c-4.252,3.513-6.958,8.761-8.171,15.735c-0.291,1.641-0.443,3.304-0.454,4.971c0,5.321,1.692,9.399,5.075,12.234C149.152,72.975,152.805,74.392,158.631,74.392L158.631,74.392z M160.462,63.198c-3.033,0-4.551-1.804-4.553-5.412c0.025-1.554,0.194-3.103,0.506-4.625c0.683-3.552,1.637-6.112,2.863-7.681c1.162-1.539,2.999-2.418,4.927-2.357c3.025,0,4.544,1.807,4.557,5.42c-0.029,1.551-0.198,3.097-0.506,4.617c-0.683,3.557-1.637,6.119-2.863,7.685C164.228,62.382,162.39,63.259,160.462,63.198z M120.712,48.948c-0.976,2.433-4.268,9.636-4.268,9.636h-0.313c0,0-0.723-7.629-0.964-9.636c-0.241-2.008-1.835-14.402-1.835-14.402c-0.12-0.98-0.715-1.606-1.947-1.718c-3.35-0.228-6.712-0.228-10.062,0c-1.152,0.104-2.148,1.104-1.935,2.309l6.717,36.739c0.169,0.936,0.847,1.53,1.935,1.606c4.247,0.335,8.513,0.335,12.76,0c0.761-0.029,1.447-0.47,1.787-1.152l19.674-36.739c0.594-1.301-0.273-2.618-1.787-2.778c-3.638-0.305-7.295-0.305-10.933,0c-0.801,0.028-1.514,0.516-1.831,1.253c0,0-6.035,12.451-7.01,14.88L120.712,48.948z M75.096,73.497c2.301,0.309,8.271,0.281,10.865,0c1.1-0.12,1.759-0.679,1.931-1.606l6.826-36.739c0.225-1.205-0.594-2.236-1.931-2.325c-2.662-0.177-8.151-0.177-10.865,0c-0.939,0.019-1.74,0.686-1.927,1.606l-6.826,36.739C72.944,72.38,73.486,73.28,75.096,73.497L75.096,73.497z M88.699,28.728c-4.51,0.028-8.189-3.606-8.217-8.116c-0.001-0.125,0.001-0.251,0.006-0.376c0.203-4.709,4.06-8.434,8.773-8.472c4.51-0.028,8.19,3.605,8.218,8.115c0.001,0.132-0.002,0.265-0.007,0.397C97.259,24.977,93.405,28.69,88.699,28.728z M40.256,6.773c-17,1.313-28.371,13.222-31.467,17.984c-3.891,5.983-4.67,10.335-3.136,15.836c0.715,2.566,3.782,5.288,7.781,5.288c4.71-0.039,8.561-3.766,8.753-8.472c0.065-1.543-0.305-3.074-1.068-4.417c-1.51-3.212-4.417-2.429-0.402-6.649c3.128-3.264,7.898-7.179,18.47-7.713c14.278-0.719,17.771,11.022,16.94,17.177c-1.237,9.163-6.388,13.158-11.359,12.752c-1.975-0.161-3.015-0.803-2.618-2.594l2.702-12.302c1.04-5.24-0.402-7.284-4.132-7.938c-1.47-0.257-5.694-0.189-7.894-0.056c-1.939,0.116-2.967,1.02-3.389,2.73c-0.803,3.184-8.223,35.101-9.986,42.44c-0.466,1.939,0,2.361,2.072,2.493c4.111,0.271,8.235,0.308,12.351,0.112c1.004-0.068,2.008-0.365,2.257-1.522c1.052-4.609,2.305-9.978,3.545-15.302c0.078-0.316,0.398-0.509,0.715-0.431c0.03,0.007,0.06,0.017,0.088,0.029c7.954,3.75,29.13,3.015,33.053-18.181C76.794,20.786,67.873,4.645,40.256,6.773L40.256,6.773z"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="item-content">
+                  <div class="item-top">
+                    <div class="item-title-block">
+                      <a
+                        class="org-link"
+                        href="https://pivot.vn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>PIVOT VIETNAM CORPORATION</span>
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                        >
+                          <path d="M7 17 17 7M7 7h10v10"></path>
+                        </svg>
+                      </a>
+                      <p class="role-title">Software Engineer Intern</p>
+                    </div>
+                    <span class="date-pill">Jun 2023 - Aug 2023</span>
+                  </div>
+                  <a
+                    class="location-link"
+                    href="https://maps.app.goo.gl/9LqjhkX2tVuQCcje9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+                      ></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Trung My Tay Ward, Ho Chi Minh City, Vietnam</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Education -->
+          <section class="section-card" aria-labelledby="heading-education">
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </div>
+                <h2 class="section-title" id="heading-education">Education</h2>
+              </div>
+            </div>
+
+            <article class="edu-row">
+              <div class="org-logo">
+                <img
+                  src="./asset/img/icon/kma-university-icon.png"
+                  alt="Vietnam Academy of Cryptography Techniques"
+                />
+              </div>
+              <div class="item-content">
+                <div class="item-top">
+                  <div class="item-title-block">
+                    <a
+                      class="org-link"
+                      href="https://actvn.edu.vn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Vietnam Academy of Cryptography Techniques</span>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                      >
+                        <path d="M7 17 17 7M7 7h10v10"></path>
+                      </svg>
+                    </a>
+                    <div class="meta-badges">
+                      <span class="role-title">Software Engineering</span>
+                      <span class="gpa-badge">GPA: 3.41 / 4.0</span>
+                    </div>
+                  </div>
+                  <span class="date-pill">2021 – 2025</span>
+                </div>
+                <a
+                  class="location-link"
+                  href="https://maps.app.goo.gl/w5VGUoNtdP77M25r6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+                    ></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Tan Son Nhat Ward, Ho Chi Minh City, Vietnam</span>
                 </a>
               </div>
-              <h1 class="heading-1 display-name">Vu Tien Dat</h1>
-              <h2 class="heading-2 role">Software Engineer</h2>
-              <div class="quote-wrapper">
-                <p class="quote">
-                  &ldquo;You are the master of your destiny.&rdquo;
-                </p>
-                <p class="quote-author">Napoleon Hill, Think and Grow Rich</p>
+            </article>
+          </section>
+
+          <!-- Certifications -->
+          <section
+            class="section-card"
+            aria-labelledby="heading-certifications"
+          >
+            <div class="section-header">
+              <div class="section-title-group">
+                <div class="section-icon" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="6"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                </div>
+                <h2 class="section-title" id="heading-certifications">
+                  Certifications
+                </h2>
               </div>
+              <span class="section-count">2 credentials</span>
+            </div>
 
-              <div class="horizontal-seperator"></div>
-
-              <!-- Attribute list -->
-              <div class="attribute-list">
-                <!-- Email -->
-                <div class="attribute-wrapper">
-                  <div class="attribute-icon-wrapper">
-                    <img
-                      class="attribute-icon"
-                      src="./asset/img/icon/mail-icon.svg"
-                      alt=""
-                    />
-                  </div>
-                  <div class="attribute-detail">
-                    <p class="attribute-name">Email</p>
+            <div class="certs-grid">
+              <!-- AWS Certified Cloud Practitioner -->
+              <article class="cert-card">
+                <div class="cert-header">
+                  <img
+                    class="cert-badge-img"
+                    src="./asset/img/aws-cloud-practioner-cert.png"
+                    alt="AWS Certified Cloud Practitioner badge"
+                  />
+                  <div>
                     <a
-                      class="attribute-value link"
+                      class="cert-title"
+                      href="https://cp.certmetrics.com/amazon/en/public/verify/credential/e5c529f5c1cb4f99b66a1956351fc614"
                       target="_blank"
-                      href="mailto:vutien.dat.3601@gmail.com"
-                      >vutien.dat.3601@gmail.com</a
+                      rel="noopener noreferrer"
                     >
-                  </div>
-                </div>
-
-                <!-- GitHub -->
-                <div class="attribute-wrapper">
-                  <div class="attribute-icon-wrapper">
-                    <svg
-                      height="32"
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      version="1.1"
-                      width="32"
-                      data-view-component="true"
-                      class="octicon octicon-mark-github v-align-middle"
-                    >
-                      <path
-                        d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"
-                      ></path>
-                    </svg>
-                  </div>
-                  <div class="attribute-detail">
-                    <p class="attribute-name">GitHub</p>
-                    <a
-                      class="attribute-value link"
-                      target="_blank"
-                      href="https://github.com/vutiendat3601"
-                      >https://github.com/vutiendat3601</a
-                    >
-                  </div>
-                </div>
-
-                <!-- LeetCode -->
-                <div class="attribute-wrapper">
-                  <div class="attribute-icon-wrapper">
-                    <svg
-                      width="95"
-                      height="111"
-                      viewBox="0 0 95 111"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-full w-auto max-w-none"
-                    >
-                      <path
-                        d="M68.0063 83.0664C70.5 80.5764 74.5366 80.5829 77.0223 83.0809C79.508 85.579 79.5015 89.6226 77.0078 92.1127L65.9346 103.17C55.7187 113.371 39.06 113.519 28.6718 103.513C28.6117 103.456 23.9861 98.9201 8.72653 83.957C-1.42528 74.0029 -2.43665 58.0749 7.11648 47.8464L24.9282 28.7745C34.4095 18.6219 51.887 17.5122 62.7275 26.2789L78.9048 39.362C81.6444 41.5776 82.0723 45.5985 79.8606 48.3429C77.6488 51.0873 73.635 51.5159 70.8954 49.3003L54.7182 36.2173C49.0488 31.6325 39.1314 32.2622 34.2394 37.5006L16.4274 56.5727C11.7767 61.5522 12.2861 69.574 17.6456 74.8292C28.851 85.8169 37.4869 94.2846 37.4969 94.2942C42.8977 99.496 51.6304 99.4184 56.9331 94.1234L68.0063 83.0664Z"
-                        fill="#FFA116"
-                      ></path>
-                      <path
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"
-                        d="M41.1067 72.0014C37.5858 72.0014 34.7314 69.1421 34.7314 65.615C34.7314 62.0879 37.5858 59.2286 41.1067 59.2286H88.1245C91.6454 59.2286 94.4997 62.0879 94.4997 65.615C94.4997 69.1421 91.6454 72.0014 88.1245 72.0014H41.1067Z"
-                        fill="#B3B3B3"
-                      ></path>
-                      <path
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"
-                        d="M49.9118 2.02335C52.3173 -0.55232 56.3517 -0.686894 58.9228 1.72277C61.494 4.13244 61.6284 8.17385 59.2229 10.7495L16.4276 56.5729C11.7768 61.552 12.2861 69.5738 17.6453 74.8292L37.4088 94.2091C39.9249 96.6764 39.968 100.72 37.505 103.24C35.042 105.761 31.0056 105.804 28.4895 103.337L8.72593 83.9567C-1.42529 74.0021 -2.43665 58.0741 7.1169 47.8463L49.9118 2.02335Z"
-                        fill="black"
-                      ></path>
-                    </svg>
-                  </div>
-                  <div class="attribute-detail">
-                    <p class="attribute-name">LeetCode</p>
-                    <a
-                      class="attribute-value link"
-                      target="_blank"
-                      href="https://leetcode.com/u/vutiendat3601"
-                      >https://leetcode.com/u/vutiendat3601</a
-                    >
-                  </div>
-                </div>
-
-                <!-- Address -->
-                <div class="attribute-wrapper">
-                  <div class="attribute-icon-wrapper">
-                    <img
-                      class="attribute-icon"
-                      src="./asset/img/icon/address-icon.svg"
-                      alt=""
-                    />
-                  </div>
-                  <div class="attribute-detail">
-                    <p class="attribute-name">Address</p>
-                    <a
-                      class="attribute-value link"
-                      target="_blank"
-                      href="https://maps.app.goo.gl/PdKuWAidJCUsRgkd8"
-                    >
-                      Binh Hung Ward, Ho Chi Minh City
+                      AWS Certified Cloud Practitioner
                     </a>
+                    <p class="cert-score">Score: 795 / 1000</p>
                   </div>
                 </div>
-              </div>
+                <div class="cert-footer">
+                  <span class="cert-validity">Valid: Jul 2025 – Jul 2028</span>
+                  <a
+                    class="location-link"
+                    href="https://cp.certmetrics.com/amazon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Verify at cp.certmetrics.com/amazon</span>
+                  </a>
+                </div>
+              </article>
 
-              <div class="horizontal-seperator"></div>
-
-              <!-- Social list -->
-              <div class="list-with-heading">
-                <h3 class="heading-5">Socials</h3>
-                <div class="attribute-list">
-                  <!-- Instagram -->
-                  <div class="attribute-wrapper">
-                    <div class="attribute-icon-wrapper filled">
-                      <img
-                        class="attribute-icon"
-                        src="./asset/img/icon/instagram-icon.svg"
-                        alt="Instagram"
-                      />
-                    </div>
-                    <div class="attribute-detail">
-                      <p class="attribute-name">Instagram</p>
-                      <a
-                        class="attribute-value link"
-                        target="_blank"
-                        href="https://www.instagram.com/vutiendat3601"
-                        >@vutiendat3601</a
-                      >
-                    </div>
-                  </div>
-
-                  <!-- LinkedIn -->
-                  <div class="attribute-wrapper">
-                    <div
-                      class="attribute-icon-wrapper filled"
-                      style="--background-color: #0077b5"
+              <!-- ETS TOEIC -->
+              <article class="cert-card">
+                <div class="cert-header">
+                  <img
+                    class="cert-badge-img"
+                    src="./asset/img/icon/ets-toeic.png"
+                    alt="ETS TOEIC's logo"
+                  />
+                  <div>
+                    <a
+                      class="cert-title"
+                      href="https://drive.google.com/file/d/1pFGWg1zzkWkHJo2iNR9DM--JuDVW_C9Z/view"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      <img
-                        class="attribute-icon"
-                        src="./asset/img/icon/linkedin-icon.svg"
-                        alt="LinkedIn"
-                      />
-                    </div>
-                    <div class="attribute-detail">
-                      <p class="attribute-name">LinkedIn</p>
-                      <a
-                        class="attribute-value link"
-                        target="_blank"
-                        href="https://www.linkedin.com/in/vutiendat3601"
-                        >@vutiendat3601</a
-                      >
-                    </div>
+                      Test of English for International Communication
+                    </a>
+                    <p class="cert-score">Score: 835 / 990</p>
+                    <p class="cert-breakdown">
+                      Listening: 435/495 · Reading: 400/495
+                    </p>
                   </div>
                 </div>
-              </div>
-            </section>
-          </aside>
-
-          <!-- Content -->
-          <div class="col-12 col-md-7 col-lg-8 content">
-            <section class="row section">
-              <h2 class="heading-2">Education</h2>
-              <div class="section-content">
-                <div class="items">
-                  <div class="item">
-                    <div class="edu-icon">
-                      <img
-                        src="./asset/img/icon/kma-university-icon.png"
-                        alt="Vietnam Academy of Cryptography Techniques"
-                      />
-                    </div>
-                    <div class="edu-details">
-                      <div class="part basic">
-                        <a
-                          class="name text"
-                          href="https://actvn.edu.vn"
-                          target="_blank"
-                        >
-                          Vietnam Academy of Cryptography Techniques
-                        </a>
-                        <p class="major text">
-                          Software Engineering, GPA: 3.41/4.0
-                        </p>
-                      </div>
-                      <div class="part time">
-                        <p class="academic-year text">2021 - 2025</p>
-                        <a
-                          class="link text d-none d-sm-block"
-                          href="https://maps.app.goo.gl/w5VGUoNtdP77M25r6"
-                          target="_blank"
-                        >
-                          Tan Son Nhat Ward, Ho Chi Minh City, Vietnam
-                        </a>
-                      </div>
-                    </div>
-                  </div>
+                <div class="cert-footer">
+                  <span class="cert-validity">Valid: May 2025 – May 2027</span>
+                  <a
+                    class="location-link"
+                    href="https://maps.app.goo.gl/HtU73qELtBEtFaHV7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>IIG Ho Chi Minh, Ho Chi Minh City, Vietnam</span>
+                  </a>
                 </div>
-              </div>
-            </section>
-
-            <!-- Experience -->
-            <section class="row section">
-              <h2 class="heading-2">Experience</h2>
-              <div class="section-content">
-                <div class="items">
-					
-				  <!-- NAB Vietnam -->
-                  <div class="item">
-                    <div class="experience-icon">
-                      <img src="./asset/img/nab-vietnam-logo.jpeg" alt="NAB Innovation Centre Vietnam" />
-                    </div>
-                    <div class="experience-details">
-                      <div class="part basic">
-                        <a
-                          class="name text"
-                          href="https://www.linkedin.com/company/nabvietnam"
-                          target="_blank"
-                        >
-                          NAB Innovation Centre Vietnam
-                        </a>
-                        <p class="major text">Software Engineer</p>
-                      </div>
-                      <div class="part time">
-                        <p class="time text">2026 June - Present</p>
-                        <a
-                          class="link text d-none d-sm-block"
-                          href="https://maps.app.goo.gl/qQ8sDznK7Wz8R68A8"
-                          target="_blank"
-                        >
-                          An Khanh Ward, Ho Chi Minh City, Vietnam
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-				  <!-- CMC Global -->
-                  <div class="item">
-                    <div class="experience-icon">
-                      <img src="./asset/img/cmc-global-logo.png" alt="CMC Global" />
-                    </div>
-                    <div class="experience-details">
-                      <div class="part basic">
-                        <a
-                          class="name text"
-                          href="https://cmcglobal.com.vn"
-                          target="_blank"
-                        >
-                          CMC GLOBAL COMPANY LIMITED
-                        </a>
-                        <p class="major text">Software Engineer</p>
-                      </div>
-                      <div class="part time">
-                        <p class="time text">2025 September - 2026 June</p>
-                        <a
-                          class="link text d-none d-sm-block"
-                          href="https://maps.app.goo.gl/6Z35kvsSCkKxbqJCA"
-                          target="_blank"
-                        >
-                          Tan Thuan Ward, Ho Chi Minh City, Vietnam
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-				  <!-- HAnext Technology -->
-                  <div class="item">
-                    <div class="experience-icon">
-                      <img src="./asset/img/company-default-logo.png" alt="" />
-                    </div>
-                    <div class="experience-details">
-                      <div class="part basic">
-                        <a
-                          class="name text"
-                          href="https://masothue.com/0318435637-cong-ty-tnhh-hanext-technology"
-                          target="_blank"
-                        >
-                          HANEXT TECHNOLOGY COMPANY LIMITED
-                        </a>
-                        <p class="major text">Software Engineer</p>
-                      </div>
-                      <div class="part time">
-                        <p class="time text">2024 August - 2025 September</p>
-                        <a
-                          class="link text d-none d-sm-block"
-                          href="https://maps.app.goo.gl/UpQfmK1WtUDJ1mBu5"
-                          target="_blank"
-                        >
-                          Xom Chieu Ward, Ho Chi Minh City, Vietnam
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="item">
-                    <div class="experience-icon">
-                      <svg
-                        version="1.1"
-                        id="レイヤー_1"
-                        xmlns="http://www.w3.org/2000/svg"
-                        xmlns:xlink="http://www.w3.org/1999/xlink"
-                        x="0px"
-                        y="0px"
-                        viewBox="0 0 220.304 79.056"
-                        enable-background="new 0 0 220.304 79.056"
-                        xml:space="preserve"
-                      >
-                        <g>
-                          <path
-                            fill="red"
-                            d="M214.651,35.216l-1.245,6.653c-0.174,0.93-0.985,1.605-1.931,1.606h-4.449
-		c-0.198-0.003-0.368,0.138-0.402,0.333l-2.935,16.273c-0.209,1.253-0.072,2.116,0.402,2.598c0.803,0.827,2.566,0.518,3.754,0.514
-		c1.899,0,2.321,1.044,2.084,2.317l-1.108,5.553c-0.331,1.211-1.27,2.161-2.477,2.505c-4.308,1-12.535,0.727-15.001-0.948
-		c-2.192-1.486-3.646-3.718-2.212-11.644l2.995-17.181c0.024-0.156-0.082-0.301-0.237-0.326c-0.013-0.002-0.026-0.003-0.04-0.003
-		h-1.895c-1.084,0.005-1.967-0.87-1.972-1.955c-0.001-0.123,0.01-0.245,0.033-0.366l1.249-6.653
-		c0.171-0.932,0.984-1.608,1.931-1.606h2.783c0.193,0.004,0.361-0.129,0.402-0.317l1.63-7.516c0.197-0.903,1.1-1.429,1.919-1.55
-		c3.331-0.336,6.687-0.336,10.018,0c1.309,0.185,2.148,1.108,1.931,2.309l-1.205,6.762c-0.027,0.155,0.078,0.303,0.233,0.329
-		c0.015,0.003,0.029,0.004,0.044,0.004h3.786c1.084,0.01,1.955,0.897,1.946,1.981C214.68,34.998,214.67,35.108,214.651,35.216z
-		 M158.631,74.392c6.637,0,12.479-1.755,16.711-5.268s6.958-8.761,8.175-15.735c0.289-1.641,0.441-3.304,0.454-4.971
-		c0-5.319-1.692-9.397-5.075-12.234c-3.377-2.835-7.705-4.252-13.527-4.252c-6.641,0-11.809,1.755-16.061,5.268
-		c-4.252,3.513-6.958,8.761-8.171,15.735c-0.291,1.641-0.443,3.304-0.454,4.971c0,5.321,1.692,9.399,5.075,12.234
-		C149.152,72.975,152.805,74.392,158.631,74.392L158.631,74.392z M160.462,63.198c-3.033,0-4.551-1.804-4.553-5.412
-		c0.025-1.554,0.194-3.103,0.506-4.625c0.683-3.552,1.637-6.112,2.863-7.681c1.162-1.539,2.999-2.418,4.927-2.357
-		c3.025,0,4.544,1.807,4.557,5.42c-0.029,1.551-0.198,3.097-0.506,4.617c-0.683,3.557-1.637,6.119-2.863,7.685
-		C164.228,62.382,162.39,63.259,160.462,63.198z M120.712,48.948c-0.976,2.433-4.268,9.636-4.268,9.636h-0.313
-		c0,0-0.723-7.629-0.964-9.636c-0.241-2.008-1.835-14.402-1.835-14.402c-0.12-0.98-0.715-1.606-1.947-1.718
-		c-3.35-0.228-6.712-0.228-10.062,0c-1.152,0.104-2.148,1.104-1.935,2.309l6.717,36.739c0.169,0.936,0.847,1.53,1.935,1.606
-		c4.247,0.335,8.513,0.335,12.76,0c0.761-0.029,1.447-0.47,1.787-1.152l19.674-36.739c0.594-1.301-0.273-2.618-1.787-2.778
-		c-3.638-0.305-7.295-0.305-10.933,0c-0.801,0.028-1.514,0.516-1.831,1.253c0,0-6.035,12.451-7.01,14.88L120.712,48.948z
-		 M75.096,73.497c2.301,0.309,8.271,0.281,10.865,0c1.1-0.12,1.759-0.679,1.931-1.606l6.826-36.739
-		c0.225-1.205-0.594-2.236-1.931-2.325c-2.662-0.177-8.151-0.177-10.865,0c-0.939,0.019-1.74,0.686-1.927,1.606l-6.826,36.739
-		C72.944,72.38,73.486,73.28,75.096,73.497L75.096,73.497z M88.699,28.728c-4.51,0.028-8.189-3.606-8.217-8.116
-		c-0.001-0.125,0.001-0.251,0.006-0.376c0.203-4.709,4.06-8.434,8.773-8.472c4.51-0.028,8.19,3.605,8.218,8.115
-		c0.001,0.132-0.002,0.265-0.007,0.397C97.259,24.977,93.405,28.69,88.699,28.728z M40.256,6.773
-		c-17,1.313-28.371,13.222-31.467,17.984c-3.891,5.983-4.67,10.335-3.136,15.836c0.715,2.566,3.782,5.288,7.781,5.288
-		c4.71-0.039,8.561-3.766,8.753-8.472c0.065-1.543-0.305-3.074-1.068-4.417c-1.51-3.212-4.417-2.429-0.402-6.649
-		c3.128-3.264,7.898-7.179,18.47-7.713c14.278-0.719,17.771,11.022,16.94,17.177c-1.237,9.163-6.388,13.158-11.359,12.752
-		c-1.975-0.161-3.015-0.803-2.618-2.594l2.702-12.302c1.04-5.24-0.402-7.284-4.132-7.938c-1.47-0.257-5.694-0.189-7.894-0.056
-		c-1.939,0.116-2.967,1.02-3.389,2.73c-0.803,3.184-8.223,35.101-9.986,42.44c-0.466,1.939,0,2.361,2.072,2.493
-		c4.111,0.271,8.235,0.308,12.351,0.112c1.004-0.068,2.008-0.365,2.257-1.522c1.052-4.609,2.305-9.978,3.545-15.302
-		c0.078-0.316,0.398-0.509,0.715-0.431c0.03,0.007,0.06,0.017,0.088,0.029c7.954,3.75,29.13,3.015,33.053-18.181
-		C76.794,20.786,67.873,4.645,40.256,6.773L40.256,6.773z"
-                          />
-                        </g>
-                      </svg>
-                    </div>
-                    <div class="experience-details">
-                      <div class="part basic">
-                        <a
-                          class="name text"
-                          href="https://pivot.vn"
-                          target="_blank"
-                        >
-                          PIVOT VIETNAM CORPORATION
-                        </a>
-                        <p class="major text">Software Engineer Intern</p>
-                      </div>
-                      <div class="part time">
-                        <p class="time text">2023 June - 2023 August</p>
-                        <a
-                          class="link text d-none d-sm-block"
-                          href="https://maps.app.goo.gl/9LqjhkX2tVuQCcje9"
-                          target="_blank"
-                        >
-                          Trung My Tay Ward, Ho Chi Minh City, Vietnam
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section class="row section">
-              <h2 class="heading-2">Certification</h2>
-              <div class="section-content">
-                <div class="items">
-                  <div class="item">
-                    <div class="experience-icon">
-                      <img src="./asset/img/icon/ets-toeic.png" alt="ETS TOEIC" />
-                    </div>
-                    <div class="experience-details">
-                      <div class="part basic">
-                        <a
-                          class="name text"
-                          href="https://drive.google.com/file/d/1pFGWg1zzkWkHJo2iNR9DM--JuDVW_C9Z/view"
-                          target="_blank"
-                        >
-                          Test of English for International Communication
-                        </a>
-                        <p class="major text">
-                          Total score: 835/990 (Listening: 435/495, reading: 400/495)
-                        </p>
-                      </div>
-                      <div class="part time">
-                        <p class="time text">2025 May - 2027 May</p>
-                        <a
-                          class="link text d-none d-sm-block"
-                          href="https://maps.app.goo.gl/HtU73qELtBEtFaHV7"
-                          target="_blank"
-                        >
-                          IIG Ho Chi Minh, Ho Chi Minh City, Vietnam
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="item">
-                    <div class="experience-icon">
-                      <img
-                        src="./asset/img/aws-cloud-practioner-cert.png"
-                        alt="AWS Certified Cloud Practitioner"
-                      />
-                    </div>
-                    <div class="experience-details">
-                      <div class="part basic">
-                        <a
-                          class="name text"
-                          href="https://cp.certmetrics.com/amazon/en/public/verify/credential/e5c529f5c1cb4f99b66a1956351fc614"
-                          target="_blank"
-                        >
-                          AWS Certified Cloud Practitioner
-                        </a>
-                        <p class="major text">Score: 795/1000</p>
-                      </div>
-                      <div class="part time">
-                        <p class="time text">2025 July - 2028 July</p>
-                        <a
-                          class="link text"
-                          href="https://cp.certmetrics.com/amazon"
-                          target="_blank"
-                        >
-                          Online @ https://cp.certmetrics.com/amazon
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
+              </article>
+            </div>
+          </section>
         </div>
       </div>
     </main>
+
+    <!-- Zalo QR Modal -->
+    <div
+      class="modal-backdrop"
+      id="qr-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qr-modal-title"
+    >
+      <div class="modal-card">
+        <h3 id="qr-modal-title" class="section-title">Connect on Zalo</h3>
+        <img src="./asset/img/zalo-qrcode.jpg" alt="Zalo QR Code for Dat Vu" />
+        <button type="button" class="modal-close" id="qr-close-btn">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <script src="./asset/js/main.js"></script>
   </body>
 </html>

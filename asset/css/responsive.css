@@ -1,32 +1,47 @@
-/* Extra small (xs) — <576px: No media query needed as it's the default */
-
-/* Small (sm) — ≥576px */
-@media (min-width: 576px) {
-  .profile .picture-wrapper {
-    flex-direction: row;
+/* Responsive */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  .profile .picture {
-    width: 134px;
-  }
-}
 
-/* Medium (md) — ≥768px */
-@media (min-width: 768px) {
-}
-
-/* Large (lg) — ≥992px */
-@media (min-width: 992px) {
-  .profile .picture,
-  .profile .qrcode {
-    width: 140px;
-    height: 140px;
+  .sidebar {
+    position: static;
   }
 }
 
-/* XL — ≥1200px */
-@media (min-width: 1200px) {
-}
+@media (max-width: 640px) {
+  .page {
+    padding: 16px 14px 40px;
+  }
 
-/* XXL — ≥1400px */
-@media (min-width: 1400px) {
+  .sidebar,
+  .section-card {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .certs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item,
+  .edu-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    left: 21px;
+    top: 48px;
+  }
+
+  .org-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .socials-grid {
+    grid-template-columns: 1fr;
+  }
 }
